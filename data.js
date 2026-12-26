@@ -1,7 +1,6 @@
 /**
  * =========================================================
- * MUJIGAELABEL データファイル
- * stageName（表に出る活動名）や文章などはここを編集するだけで変更できます。
+ * MUJIGAE ENTERTAINMENT データファイル
  * =========================================================
  */
 
@@ -9,13 +8,13 @@ const SITE_DATA = {
   company: {
     introLead: "虹のように多彩な才能が交差し、未踏の表現を奏でるクリエイティブ・レーベル。",
     introParagraphs: [
-      "MUJIGAELABEL（ムジゲ・レーベル）は、多様な個性と圧倒的なパフォーマンス力を持つアーティストが集い、音楽・映像・ライブエンターテインメントの新たな基準を提示するために設立されました。",
+      "MUJIGAE ENTERTAINMENT（ムジゲ・エンターテインメント）は、多様な個性と圧倒的なパフォーマンス力を持つアーティストが集い、音楽・映像・ライブエンターテインメントの新たな基準を提示するために設立されました。",
       "韓国語で虹を意味する「무지개（ムジゲ）」が示す通り、それぞれのアーティストが持つ唯一無二の宝石のような輝きを掛け合わせることで、境界を越えたカルチャーとクリエイティブを世界へ発信し続けます。"
     ],
     history: [
       {
         year: "2024",
-        text: "MUJIGAELABEL 設立。クリエイティブ・ラボおよび専属サウンドプロダクションチーム発足。"
+        text: "MUJIGAE ENTERTAINMENT 設立。クリエイティブ・ラボおよび専属サウンドプロダクションチーム発足。"
       },
       {
         year: "2025",
@@ -40,6 +39,7 @@ const SITE_DATA = {
           id: "kagami",
           stageName: "HAYATO",
           name: "加賀美ハヤト",
+          engName: "Kagami Hayato",
           role: "CENTER",
           height: "182cm",
           position: "ボーカル・ラップ",
@@ -51,6 +51,7 @@ const SITE_DATA = {
           id: "kitami",
           stageName: "YUSEI",
           name: "北見遊征",
+          engName: "Kitami Yusei",
           role: "",
           height: "174cm",
           position: "メインボーカル",
@@ -62,6 +63,7 @@ const SITE_DATA = {
           id: "nagisa",
           stageName: "TROUT",
           name: "渚トラウト",
+          engName: "Nagisa Trout",
           role: "",
           height: "181cm",
           position: "ラップ・ボーカル",
@@ -73,6 +75,7 @@ const SITE_DATA = {
           id: "yumeoi",
           stageName: "KAKERU",
           name: "夢追翔",
+          engName: "Yumeoi Kakeru",
           role: "LEADER",
           height: "175cm",
           position: "ボーカル・ラップ",
@@ -84,6 +87,7 @@ const SITE_DATA = {
           id: "watarai",
           stageName: "HIBARI",
           name: "渡会雲雀",
+          engName: "Watarai Hibari",
           role: "",
           height: "183cm",
           position: "ボーカル・ダンス",
@@ -104,6 +108,7 @@ const SITE_DATA = {
           id: "uki",
           stageName: "UKI",
           name: "浮奇・ヴィオレタ",
+          engName: "Uki Violeta",
           role: "VISUAL CENTER",
           height: "169cm",
           position: "メインボーカル",
@@ -115,6 +120,7 @@ const SITE_DATA = {
           id: "kaisei",
           stageName: "KAISEI",
           name: "魁星",
+          engName: "Kaisei",
           role: "",
           height: "180cm",
           position: "ラップ・ボーカル",
@@ -126,6 +132,7 @@ const SITE_DATA = {
           id: "genzuki",
           stageName: "TOJIRO",
           name: "弦月藤士郎",
+          engName: "Genzuki Tojiro",
           role: "LEADER",
           height: "176cm",
           position: "ラップ・ボーカル",
@@ -137,6 +144,7 @@ const SITE_DATA = {
           id: "seraph",
           stageName: "SERAPH",
           name: "セラフ・ダズルガーデン",
+          engName: "Seraph Dazzlegarden",
           role: "",
           height: "186cm",
           position: "メインダンサー",
@@ -148,11 +156,12 @@ const SITE_DATA = {
           id: "nagao",
           stageName: "KEI",
           name: "長尾景",
+          engName: "Nagao Kei",
           role: "",
           height: "175cm",
           position: "ボーカル・ダンス",
           colorName: "タンザナイト",
-          colorHex: "#4A6FE3",
+          colorHex: "#5B6EE1",
           image: "images/32223_7qso2Bna.png"
         }
       ]
@@ -168,6 +177,7 @@ const SITE_DATA = {
           id: "koyanagi",
           stageName: "ROU",
           name: "小柳ロウ",
+          engName: "Koyanagi Rou",
           role: "CENTER",
           height: "173cm",
           position: "メインダンサー",
@@ -179,17 +189,19 @@ const SITE_DATA = {
           id: "kuzuha",
           stageName: "KUZUHA",
           name: "葛葉",
+          engName: "Kuzuha",
           role: "",
           height: "178cm",
           position: "メインラッパー",
           colorName: "オニキス",
-          colorHex: "#7A7A8C",
+          colorHex: "#7A7E91",
           image: "images/32223_6Cog0lBW.png"
         },
         {
           id: "lauren",
           stageName: "LAUREN",
           name: "ローレン・イロアス",
+          engName: "Lauren Iroas",
           role: "",
           height: "176cm",
           position: "メインボーカル",
@@ -206,8 +218,8 @@ const SITE_DATA = {
       id: "news-01",
       date: "2026.12.26",
       category: "NOTICE",
-      title: "MUJIGAELABEL 公式サイトグランドオープンのお知らせ",
-      body: "いつもMUJIGAELABEL所属アーティストへ温かいご声援をいただき、誠にありがとうございます。\n\n本日、STΛRGΛZER・aиklet・SPREΞの最新情報をお届けするMUJIGAELABEL公式サイトを公開いたしました。\n今後のリリース情報や公演スケジュールはNEWSにて随時ご案内いたします。"
+      title: "MUJIGAE ENTERTAINMENT 公式サイトグランドオープンのお知らせ",
+      body: "いつもMUJIGAE ENTERTAINMENT所属アーティストへ温かいご声援をいただき、誠にありがとうございます。\n\n本日、STΛRGΛZER・aиklet・SPREΞの最新情報をお届けするMUJIGAE ENTERTAINMENT公式サイトを公開いたしました。\n今後のリリース情報や公演スケジュールはNEWSROOMにて随時ご案内いたします。"
     },
     {
       id: "news-02",

@@ -1,6 +1,6 @@
 /**
  * =========================================================
- * MUJIGAELABEL アプリケーションロジック
+ * MUJIGAE ENTERTAINMENT アプリケーションロジック
  * =========================================================
  */
 
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     slideTimer: null
   };
 
-  // 全13名のフラットリストを作成（トップの1/13スライダー用）
+  // 全13名のフラットリスト（トップの1/13スライダー用）
   const allArtists = Object.values(SITE_DATA.groups).flatMap((group) =>
     group.members.map((member) => ({
       ...member,
@@ -60,13 +60,10 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="slide-bg-tint"></div>
             <div class="slide-square-frame">
               <img class="slide-visual-img" src="${artist.image}" alt="${artist.stageName}" />
-            </div>
-            <div class="slide-caption">
-              <div class="slide-group-tag">${artist.groupName}</div>
-              <h1 class="slide-name">${artist.stageName}</h1>
-              <div class="slide-sub-meta">
-                <span class="gem-dot" style="background:${artist.colorHex}; box-shadow: 0 0 10px ${artist.colorHex};"></span>
-                <span>${artist.colorName}</span>
+              <div class="slide-frame-overlay"></div>
+              <div class="slide-caption-inside">
+                <div class="slide-group-tag">${artist.groupName}</div>
+                <h1 class="slide-name">${artist.stageName}</h1>
               </div>
             </div>
           </div>
@@ -156,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     companyContainer.innerHTML = `
       <div class="fade-up">
         <div class="company-logo-hero">
-          <div class="brand-main">MUJIGAELABEL</div>
+          <div class="brand-main">MUJIGAE ENTERTAINMENT</div>
         </div>
 
         <div>
@@ -228,15 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div class="member-gem-bar"></div>
                 <div class="member-info">
-                  <div class="member-name-row">
-                    <span class="member-name">${m.stageName}</span>
-                    <span class="member-height">${m.height}</span>
-                  </div>
-                  <div class="member-position">${m.position}</div>
-                  <div class="member-color-tag">
-                    <span class="gem-dot" style="background:${m.colorHex}; box-shadow:0 0 8px ${m.colorHex};"></span>
-                    <span>${m.colorName}</span>
-                  </div>
+                  <div class="member-stage-name">${m.stageName}</div>
+                  <div class="member-real-name">${m.name}</div>
                 </div>
               </button>
             `;
@@ -259,11 +249,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ================= NEWS描画 =================
+  // ================= NEWSROOM描画 =================
   function renderNews() {
     newsContainer.innerHTML = `
       <div class="fade-up">
-        <h1 class="page-head-title">NEWS</h1>
+        <h1 class="page-head-title">NEWSROOM</h1>
         <div class="news-list">
           ${SITE_DATA.news
             .map(
@@ -298,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevMember = group.members[(idx - 1 + group.members.length) % group.members.length];
     const nextMember = group.members[(idx + 1) % group.members.length];
 
-    const labelName = state.lang === "EN" ? "NAME" : "本名";
+    const labelName = state.lang === "EN" ? "NAME" : "名前";
     const labelPos = state.lang === "EN" ? "POSITION" : "ポジション";
     const labelHeight = state.lang === "EN" ? "HEIGHT" : "身長";
     const labelColor = state.lang === "EN" ? "COLOR" : "カラー";
@@ -311,6 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div>
           <div class="modal-member-group">${group.name}</div>
           <h2 class="modal-member-name">${m.stageName}</h2>
+          <div class="modal-member-eng">${m.engName}</div>
           <div class="modal-spec-list">
             <div class="modal-spec-row">
               <span class="modal-spec-label">${labelName}</span>
@@ -322,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <div class="modal-spec-row">
               <span class="modal-spec-label">${labelHeight}</span>
-              <span class="modal-spec-val font-eng">${m.height}</span>
+              <span class="modal-spec-val">${m.height}</span>
             </div>
             <div class="modal-spec-row">
               <span class="modal-spec-label">${labelColor}</span>
