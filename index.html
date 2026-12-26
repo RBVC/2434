@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUJIGAE ENTERTAINMENT</title>
-  <meta name="description" content="MUJIGAE ENTERTAINMENT Official Website - STΛRGΛZER, aиklet, SPREΞ" />
+  <title>MUJIGAELABEL</title>
+  <meta name="description" content="MUJIGAELABEL Official Website - STΛRGΛZER, aиklet, SPREΞ" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕑</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans:wght@400;600;700&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -21,13 +22,10 @@
       </button>
 
       <a href="#home" class="brand-logo brand-logo--mobile" data-nav="home">
-        <span class="brand-main">MUJIGΛE</span>
-        <span class="brand-sub">ENTERTAINMENT</span>
+        <span class="brand-main">MUJIGAELABEL</span>
       </a>
 
-      <button type="button" class="lang-btn" id="langToggleMobile" aria-label="言語切替">
-        <span class="lang-label">JP</span>
-      </button>
+      <div class="header-mobile-spacer" aria-hidden="true"></div>
     </header>
 
     <!-- ========== MOBILE DRAWER ========== -->
@@ -35,14 +33,12 @@
       <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
       <nav class="mobile-drawer-panel" aria-label="モバイルメニュー">
         <div class="mobile-drawer-head">
-          <span class="brand-main">MUJIGΛE</span>
+          <span class="brand-main">MUJIGAELABEL</span>
           <button type="button" class="icon-btn" id="mobileMenuClose" aria-label="メニューを閉じる">✕</button>
         </div>
         <div class="mobile-nav-list">
           <div class="mobile-nav-group">
-            <div class="mobile-nav-title font-eng">COMPANY</div>
-            <button type="button" class="mobile-nav-link font-eng" data-nav="company" data-section="intro">INTRODUCTION</button>
-            <button type="button" class="mobile-nav-link font-eng" data-nav="company" data-section="history">HISTORY</button>
+            <button type="button" class="mobile-nav-single font-eng" data-nav="company">COMPANY</button>
           </div>
           <div class="mobile-nav-group">
             <div class="mobile-nav-title font-eng">ARTIST</div>
@@ -51,7 +47,7 @@
             <button type="button" class="mobile-nav-link" data-nav="artist" data-group="spree">SPREΞ</button>
           </div>
           <div class="mobile-nav-group">
-            <button type="button" class="mobile-nav-single font-eng" data-nav="news">NEWSROOM</button>
+            <button type="button" class="mobile-nav-single font-eng" data-nav="news">NEWS</button>
           </div>
         </div>
       </nav>
@@ -60,20 +56,16 @@
     <!-- ========== DESKTOP HEADER ========== -->
     <header class="header-desktop">
       <div class="header-inner">
-        <!-- LEFT NAV -->
-        <nav class="nav-side nav-left" aria-label="メインメニュー左">
+        <!-- LOGO (LEFT) -->
+        <a href="#home" class="brand-logo" data-nav="home" aria-label="MUJIGAELABEL トップへ">
+          <span class="brand-main">MUJIGAELABEL</span>
+        </a>
+
+        <!-- NAV (RIGHT) -->
+        <nav class="nav-main" aria-label="メインメニュー">
           <ul class="nav-list">
-            <li class="nav-item has-dropdown" data-dropdown="company">
-              <button type="button" class="nav-trigger font-eng" aria-expanded="false">
-                <span>COMPANY</span>
-                <svg class="chevron" viewBox="0 0 448 512" width="11" height="11" fill="currentColor">
-                  <path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/>
-                </svg>
-              </button>
-              <div class="dropdown-menu">
-                <button type="button" class="dropdown-link font-eng" data-nav="company" data-section="intro">INTRODUCTION</button>
-                <button type="button" class="dropdown-link font-eng" data-nav="company" data-section="history">HISTORY</button>
-              </div>
+            <li class="nav-item">
+              <button type="button" class="nav-link font-eng" data-nav="company">COMPANY</button>
             </li>
 
             <li class="nav-item has-dropdown" data-dropdown="artist">
@@ -89,30 +81,9 @@
                 <button type="button" class="dropdown-link" data-nav="artist" data-group="spree">SPREΞ</button>
               </div>
             </li>
-          </ul>
-        </nav>
 
-        <!-- CENTER LOGO -->
-        <div class="header-logo-wrap">
-          <a href="#home" class="brand-logo" data-nav="home" aria-label="MUJIGAE ENTERTAINMENT トップへ">
-            <span class="brand-main">MUJIGΛE</span>
-            <span class="brand-sub">ENTERTAINMENT <span class="brand-kr">무지개</span></span>
-          </a>
-        </div>
-
-        <!-- RIGHT NAV -->
-        <nav class="nav-side nav-right" aria-label="メインメニュー右">
-          <ul class="nav-list">
             <li class="nav-item">
-              <button type="button" class="nav-link font-eng" data-nav="news">NEWSROOM</button>
-            </li>
-            <li class="nav-item">
-              <button type="button" class="nav-link font-eng lang-toggle-desktop" id="langToggleDesktop" aria-label="言語切替">
-                <span class="lang-label">JP</span>
-                <svg class="chevron-sm" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
-              </button>
+              <button type="button" class="nav-link font-eng" data-nav="news">NEWS</button>
             </li>
           </ul>
         </nav>
@@ -157,7 +128,7 @@
         <div class="page-container artist-wrap" id="artistContainer"></div>
       </section>
 
-      <!-- 4. NEWSROOM VIEW -->
+      <!-- 4. NEWS VIEW -->
       <section id="view-news" class="view" hidden>
         <div class="page-container news-wrap" id="newsContainer"></div>
       </section>
@@ -166,15 +137,11 @@
     <!-- ========== FOOTER ========== -->
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-links font-eng">
-          <button type="button" class="footer-link-btn" id="openNoticeBtn">NOTICE</button>
-          <button type="button" class="footer-link-btn" data-nav="company" data-section="intro">ABOUT</button>
-          <button type="button" class="footer-link-btn" data-nav="news">NEWSROOM</button>
-        </div>
+        <div class="footer-spacer" aria-hidden="true"></div>
 
         <div class="footer-copy font-eng">
-          <span>CONTACT <a href="mailto:contact@mujigae-ent.com">contact@mujigae-ent.com</a></span>
-          <span>© MUJIGAE ENTERTAINMENT All Rights Reserved.</span>
+          <span>CONTACT <a href="mailto:contact@mujigaelabel.jp">contact@mujigaelabel.jp</a></span>
+          <span>© MUJIGAELABEL All Rights Reserved.</span>
         </div>
 
         <div class="footer-right">
@@ -212,7 +179,7 @@
     </footer>
   </div>
 
-  <!-- ========== MODAL (MEMBER DETAIL / NEWS DETAIL / NOTICE) ========== -->
+  <!-- ========== MODAL (MEMBER DETAIL / NEWS DETAIL) ========== -->
   <div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-box" id="modalBox">

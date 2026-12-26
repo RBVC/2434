@@ -1,7 +1,7 @@
 /**
  * =========================================================
- * MUJIGAE ENTERTAINMENT データファイル
- * ここを書き換えることで文章・グループ情報・ニュース等を自由に変更できます。
+ * MUJIGAELABEL データファイル
+ * stageName（表に出る活動名）や文章などはここを編集するだけで変更できます。
  * =========================================================
  */
 
@@ -9,13 +9,13 @@ const SITE_DATA = {
   company: {
     introLead: "虹のように多彩な才能が交差し、未踏の表現を奏でるクリエイティブ・レーベル。",
     introParagraphs: [
-      "MUJIGAE ENTERTAINMENT（ムジゲ・エンターテインメント）は、多様な個性と圧倒的なパフォーマンス力を持つアーティストが集い、音楽・映像・ライブエンターテインメントの新たな基準を提示するために設立されました。",
-      "「무지개（虹）」が示す通り、それぞれのアーティストが持つ唯一無二の宝石のような輝きを掛け合わせることで、境界を越えたカルチャーとクリエイティブを世界へ発信し続けます。"
+      "MUJIGAELABEL（ムジゲ・レーベル）は、多様な個性と圧倒的なパフォーマンス力を持つアーティストが集い、音楽・映像・ライブエンターテインメントの新たな基準を提示するために設立されました。",
+      "韓国語で虹を意味する「무지개（ムジゲ）」が示す通り、それぞれのアーティストが持つ唯一無二の宝石のような輝きを掛け合わせることで、境界を越えたカルチャーとクリエイティブを世界へ発信し続けます。"
     ],
     history: [
       {
         year: "2024",
-        text: "MUJIGAE ENTERTAINMENT 設立。クリエイティブ・ラボおよび専属サウンドプロダクションチーム発足。"
+        text: "MUJIGAELABEL 設立。クリエイティブ・ラボおよび専属サウンドプロダクションチーム発足。"
       },
       {
         year: "2025",
@@ -25,7 +25,8 @@ const SITE_DATA = {
         year: "2026",
         text: "実力派精鋭ユニット「SPREΞ」がデビュー。3組・13名のアーティスト体制によるレーベル・ショーケースを開催。"
       }
-    ]
+    ],
+    notice: "当サイトは、にじさんじ所属ライバーを応援する個人制作のファンサイト（K-POP事務所風コンセプト企画）です。\n実在の企業・団体・公式レーベルとは一切関係ございません。"
   },
 
   groups: {
@@ -37,9 +38,9 @@ const SITE_DATA = {
       members: [
         {
           id: "kagami",
+          stageName: "HAYATO",
           name: "加賀美ハヤト",
           role: "CENTER",
-          roleShort: "C",
           height: "182cm",
           position: "ボーカル・ラップ",
           colorName: "ヘリオドール",
@@ -48,9 +49,9 @@ const SITE_DATA = {
         },
         {
           id: "kitami",
+          stageName: "YUSEI",
           name: "北見遊征",
           role: "",
-          roleShort: "",
           height: "174cm",
           position: "メインボーカル",
           colorName: "カーネリアン",
@@ -59,9 +60,9 @@ const SITE_DATA = {
         },
         {
           id: "nagisa",
+          stageName: "TROUT",
           name: "渚トラウト",
           role: "",
-          roleShort: "",
           height: "181cm",
           position: "ラップ・ボーカル",
           colorName: "アクアマリン",
@@ -70,9 +71,9 @@ const SITE_DATA = {
         },
         {
           id: "yumeoi",
+          stageName: "KAKERU",
           name: "夢追翔",
           role: "LEADER",
-          roleShort: "L",
           height: "175cm",
           position: "ボーカル・ラップ",
           colorName: "ルビー",
@@ -81,9 +82,9 @@ const SITE_DATA = {
         },
         {
           id: "watarai",
+          stageName: "HIBARI",
           name: "渡会雲雀",
           role: "",
-          roleShort: "",
           height: "183cm",
           position: "ボーカル・ダンス",
           colorName: "ルベライト",
@@ -101,9 +102,9 @@ const SITE_DATA = {
       members: [
         {
           id: "uki",
+          stageName: "UKI",
           name: "浮奇・ヴィオレタ",
           role: "VISUAL CENTER",
-          roleShort: "VC",
           height: "169cm",
           position: "メインボーカル",
           colorName: "アメシスト",
@@ -112,9 +113,9 @@ const SITE_DATA = {
         },
         {
           id: "kaisei",
+          stageName: "KAISEI",
           name: "魁星",
           role: "",
-          roleShort: "",
           height: "180cm",
           position: "ラップ・ボーカル",
           colorName: "エメラルド",
@@ -123,9 +124,9 @@ const SITE_DATA = {
         },
         {
           id: "genzuki",
+          stageName: "TOJIRO",
           name: "弦月藤士郎",
           role: "LEADER",
-          roleShort: "L",
           height: "176cm",
           position: "ラップ・ボーカル",
           colorName: "パール",
@@ -134,9 +135,9 @@ const SITE_DATA = {
         },
         {
           id: "seraph",
+          stageName: "SERAPH",
           name: "セラフ・ダズルガーデン",
           role: "",
-          roleShort: "",
           height: "186cm",
           position: "メインダンサー",
           colorName: "クンツァイト",
@@ -145,9 +146,9 @@ const SITE_DATA = {
         },
         {
           id: "nagao",
+          stageName: "KEI",
           name: "長尾景",
           role: "",
-          roleShort: "",
           height: "175cm",
           position: "ボーカル・ダンス",
           colorName: "タンザナイト",
@@ -165,9 +166,9 @@ const SITE_DATA = {
       members: [
         {
           id: "koyanagi",
+          stageName: "ROU",
           name: "小柳ロウ",
           role: "CENTER",
-          roleShort: "C",
           height: "173cm",
           position: "メインダンサー",
           colorName: "サファイア",
@@ -176,9 +177,9 @@ const SITE_DATA = {
         },
         {
           id: "kuzuha",
+          stageName: "KUZUHA",
           name: "葛葉",
           role: "",
-          roleShort: "",
           height: "178cm",
           position: "メインラッパー",
           colorName: "オニキス",
@@ -187,9 +188,9 @@ const SITE_DATA = {
         },
         {
           id: "lauren",
+          stageName: "LAUREN",
           name: "ローレン・イロアス",
           role: "",
-          roleShort: "",
           height: "176cm",
           position: "メインボーカル",
           colorName: "ガーネット",
@@ -204,9 +205,9 @@ const SITE_DATA = {
     {
       id: "news-01",
       date: "2026.12.26",
-      category: "RELEASE",
-      title: "MUJIGAE ENTERTAINMENT 公式サイトグランドオープンのお知らせ",
-      body: "いつもMUJIGAE ENTERTAINMENT所属アーティストへ温かいご声援をいただき、誠にありがとうございます。\n\n本日、STΛRGΛZER・aиklet・SPREΞの最新情報をお届けするMUJIGAE ENTERTAINMENT公式サイトを公開いたしました。\n今後のリリース情報や公演スケジュールはNEWSROOMにて随時ご案内いたします。"
+      category: "NOTICE",
+      title: "MUJIGAELABEL 公式サイトグランドオープンのお知らせ",
+      body: "いつもMUJIGAELABEL所属アーティストへ温かいご声援をいただき、誠にありがとうございます。\n\n本日、STΛRGΛZER・aиklet・SPREΞの最新情報をお届けするMUJIGAELABEL公式サイトを公開いたしました。\n今後のリリース情報や公演スケジュールはNEWSにて随時ご案内いたします。"
     },
     {
       id: "news-02",
@@ -220,16 +221,14 @@ const SITE_DATA = {
       date: "2026.11.28",
       category: "aиklet",
       title: "aиklet デジタルシングル「VIOLET CHAIN」ワールドワイド配信スタート",
-      body: "aиkletの新曲「VIOLET CHAIN」が各種音楽配信サービスにてリリースされました。\n浮奇・ヴィオレタ（VC）の透明感あるボーカルと、セラフ・ダズルガーデンを中心としたダイナミックなパフォーマンス映像も同時に公開中です。"
+      body: "aиkletの新曲「VIOLET CHAIN」が各種音楽配信サービスにてリリースされました。\nUKIの透明感あるボーカルと、SERAPHを中心としたダイナミックなパフォーマンス映像も同時に公開中です。"
     },
     {
       id: "news-04",
       date: "2026.11.10",
       category: "SPREΞ",
       title: "SPREΞ ショーケースライブ『NOCTURNAL SPREE』開催決定",
-      body: "小柳ロウ（C）、葛葉、ローレン・イロアスの3名による待望の初単独ショーケースライブ『NOCTURNAL SPREE』の開催が決定いたしました。\n圧倒的な熱量とサウンドをぜひ会場でご体感ください。"
+      body: "ROU、KUZUHA、LAURENの3名による待望の初単独ショーケースライブ『NOCTURNAL SPREE』の開催が決定いたしました。\n圧倒的な熱量とサウンドをぜひ会場でご体感ください。"
     }
-  ],
-
-  noticeText: "当サイトは、にじさんじ所属ライバーを応援する個人制作のファンサイト（K-POP事務所風コンセプト企画）です。\n実在の企業・団体・公式レーベルとは一切関係ございません。"
+  ]
 };

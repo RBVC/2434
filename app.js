@@ -1,6 +1,6 @@
 /**
  * =========================================================
- * MUJIGAE ENTERTAINMENT アプリケーションロジック
+ * MUJIGAELABEL アプリケーションロジック
  * =========================================================
  */
 
@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const state = {
     currentView: "home",
     currentGroup: "stargazer",
-    currentCompanySection: "intro",
     slideIndex: 0,
     lang: "JP",
     slideTimer: null
@@ -55,25 +54,19 @@ document.addEventListener("DOMContentLoaded", () => {
   function initSlider() {
     heroSlidesEl.innerHTML = allArtists
       .map((artist) => {
-        const roleHtml = artist.role
-          ? `<span class="slide-role-badge">${artist.role}</span>`
-          : "";
         return `
-          <div class="hero-slide" data-group="${artist.groupId}" data-member="${artist.id}">
+          <div class="hero-slide" style="--gem-color: ${artist.colorHex}" data-group="${artist.groupId}" data-member="${artist.id}">
             <div class="slide-bg-blur" style="background-image: url('${artist.image}')"></div>
-            <div class="slide-visual-wrap">
-              <img class="slide-visual-img" src="${artist.image}" alt="${artist.name}" />
+            <div class="slide-bg-tint"></div>
+            <div class="slide-square-frame">
+              <img class="slide-visual-img" src="${artist.image}" alt="${artist.stageName}" />
             </div>
-            <div class="slide-gradient"></div>
             <div class="slide-caption">
               <div class="slide-group-tag">${artist.groupName}</div>
-              <h1 class="slide-name">${artist.name}</h1>
+              <h1 class="slide-name">${artist.stageName}</h1>
               <div class="slide-sub-meta">
                 <span class="gem-dot" style="background:${artist.colorHex}; box-shadow: 0 0 10px ${artist.colorHex};"></span>
                 <span>${artist.colorName}</span>
-                <span>/</span>
-                <span>${artist.position}</span>
-                ${roleHtml}
               </div>
             </div>
           </div>
@@ -88,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    // スライドクリックで該当グループ＆メンバーへ移動
+    // スライドクリックで該当グループ＆メンバー詳細へ
     heroSlidesEl.querySelectorAll(".hero-slide").forEach((slide) => {
       slide.addEventListener("click", () => {
         const groupId = slide.dataset.group;
@@ -158,22 +151,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ================= COMPANY描画 =================
-  function renderCompany(section = "intro") {
-    const { introLead, introParagraphs, history } = SITE_DATA.company;
+  function renderCompany() {
+    const { introLead, introParagraphs, history, notice } = SITE_DATA.company;
     companyContainer.innerHTML = `
       <div class="fade-up">
         <div class="company-logo-hero">
-          <div class="brand-main">MUJIGΛE</div>
-          <div class="brand-sub">ENTERTAINMENT 무지개</div>
+          <div class="brand-main">MUJIGAELABEL</div>
         </div>
 
-        <div id="company-intro">
+        <div>
           <h2 class="company-section-title">INTRODUCTION</h2>
           <p class="company-lead">${introLead}</p>
           ${introParagraphs.map((p) => `<p class="company-text">${p}</p>`).join("")}
         </div>
 
-        <div id="company-history" style="margin-top: 72px;">
+        <div style="margin-top: 68px;">
           <h2 class="company-section-title">HISTORY</h2>
           <div class="history-list">
             ${history
@@ -188,14 +180,13 @@ document.addEventListener("DOMContentLoaded", () => {
               .join("")}
           </div>
         </div>
+
+        <div style="margin-top: 68px;">
+          <h2 class="company-section-title">NOTICE</h2>
+          <div class="company-notice-box">${notice}</div>
+        </div>
       </div>
     `;
-
-    if (section === "history") {
-      setTimeout(() => {
-        document.getElementById("company-history")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
-    }
   }
 
   // ================= ARTIST GROUP描画 =================
@@ -232,13 +223,13 @@ document.addEventListener("DOMContentLoaded", () => {
               return `
               <button type="button" class="member-card" style="--gem-color: ${m.colorHex}" data-member-id="${m.id}">
                 <div class="member-photo-box">
-                  <img src="${m.image}" alt="${m.name}" loading="lazy" />
+                  <img src="${m.image}" alt="${m.stageName}" loading="lazy" />
                   ${roleBadge}
                 </div>
                 <div class="member-gem-bar"></div>
                 <div class="member-info">
                   <div class="member-name-row">
-                    <span class="member-name">${m.name}</span>
+                    <span class="member-name">${m.stageName}</span>
                     <span class="member-height">${m.height}</span>
                   </div>
                   <div class="member-position">${m.position}</div>
@@ -268,11 +259,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ================= NEWSROOM描画 =================
+  // ================= NEWS描画 =================
   function renderNews() {
     newsContainer.innerHTML = `
       <div class="fade-up">
-        <h1 class="page-head-title">NEWSROOM</h1>
+        <h1 class="page-head-title">NEWS</h1>
         <div class="news-list">
           ${SITE_DATA.news
             .map(
@@ -307,28 +298,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevMember = group.members[(idx - 1 + group.members.length) % group.members.length];
     const nextMember = group.members[(idx + 1) % group.members.length];
 
+    const labelName = state.lang === "EN" ? "NAME" : "本名";
     const labelPos = state.lang === "EN" ? "POSITION" : "ポジション";
     const labelHeight = state.lang === "EN" ? "HEIGHT" : "身長";
-    const labelColor = state.lang === "EN" ? "GEM COLOR" : "カラー";
-    const labelRole = state.lang === "EN" ? "ROLE" : "担当";
+    const labelColor = state.lang === "EN" ? "COLOR" : "カラー";
 
     modalContent.innerHTML = `
       <div class="modal-member">
-        <div class="modal-member-img" style="border-color: ${m.colorHex}; box-shadow: 0 0 28px -10px ${m.colorHex};">
-          <img src="${m.image}" alt="${m.name}" />
+        <div class="modal-member-img" style="--gem-color: ${m.colorHex};">
+          <img src="${m.image}" alt="${m.stageName}" />
         </div>
         <div>
           <div class="modal-member-group">${group.name}</div>
-          <h2 class="modal-member-name">${m.name}${m.roleShort ? ` (${m.roleShort})` : ""}</h2>
+          <h2 class="modal-member-name">${m.stageName}</h2>
           <div class="modal-spec-list">
-            ${
-              m.role
-                ? `<div class="modal-spec-row">
-                    <span class="modal-spec-label">${labelRole}</span>
-                    <span class="modal-spec-val">${m.role}</span>
-                  </div>`
-                : ""
-            }
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">${labelName}</span>
+              <span class="modal-spec-val">${m.name}</span>
+            </div>
             <div class="modal-spec-row">
               <span class="modal-spec-label">${labelPos}</span>
               <span class="modal-spec-val">${m.position}</span>
@@ -346,8 +333,8 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
           <div class="modal-nav-row">
-            <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.name}</button>
-            <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.name} &gt;</button>
+            <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.stageName}</button>
+            <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.stageName} &gt;</button>
           </div>
         </div>
       </div>
@@ -378,17 +365,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showModal();
   }
 
-  function openNoticeModal() {
-    modalContent.innerHTML = `
-      <div class="modal-article-meta">
-        <span class="news-cat">NOTICE</span>
-      </div>
-      <h2 class="modal-article-title">MUJIGAE ENTERTAINMENT ご案内</h2>
-      <div class="modal-article-body">${SITE_DATA.noticeText}</div>
-    `;
-    showModal();
-  }
-
   function showModal() {
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
@@ -402,7 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
   modalClose.addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", closeModal);
 
-  // ================= ナビゲーション（画面切り替え） =================
+  // ================= ナビゲーション =================
   function navigateTo(viewName, options = {}) {
     state.currentView = viewName;
 
@@ -413,8 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (viewName === "company") {
-      state.currentCompanySection = options.section || "intro";
-      renderCompany(state.currentCompanySection);
+      renderCompany();
     } else if (viewName === "artist") {
       state.currentGroup = options.group || state.currentGroup || "stargazer";
       renderArtist(state.currentGroup);
@@ -430,23 +405,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateActiveNavStates() {
     document.querySelectorAll(".dropdown-link").forEach((link) => {
-      const isCompanyMatch =
-        state.currentView === "company" &&
-        link.dataset.nav === "company" &&
-        link.dataset.section === state.currentCompanySection;
       const isArtistMatch =
         state.currentView === "artist" &&
         link.dataset.nav === "artist" &&
         link.dataset.group === state.currentGroup;
-      link.classList.toggle("is-active", isCompanyMatch || isArtistMatch);
+      link.classList.toggle("is-active", isArtistMatch);
     });
 
-    document.querySelectorAll(".nav-link[data-nav='news']").forEach((el) => {
-      el.classList.toggle("is-active", state.currentView === "news");
+    document.querySelectorAll(".nav-link[data-nav]").forEach((el) => {
+      el.classList.toggle("is-active", state.currentView === el.dataset.nav);
+    });
+
+    document.querySelectorAll(".has-dropdown .nav-trigger").forEach((el) => {
+      el.classList.toggle("is-active", state.currentView === "artist");
     });
   }
 
-  // ドロップダウン開閉（クリックでもホバーでも使いやすいように制御）
+  // ドロップダウン開閉
   function closeAllDropdowns() {
     document.querySelectorAll(".has-dropdown").forEach((item) => {
       item.classList.remove("is-open");
@@ -473,14 +448,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // すべての [data-nav] 要素にクリックイベントを紐づけ
+  // [data-nav] クリック紐づけ
   document.querySelectorAll("[data-nav]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
-      const targetView = el.dataset.nav;
-      navigateTo(targetView, {
-        group: el.dataset.group,
-        section: el.dataset.section
+      navigateTo(el.dataset.nav, {
+        group: el.dataset.group
       });
     });
   });
@@ -500,22 +473,15 @@ document.addEventListener("DOMContentLoaded", () => {
   mobileMenuClose.addEventListener("click", closeMobileDrawer);
   mobileDrawerBackdrop.addEventListener("click", closeMobileDrawer);
 
-  // NOTICE モーダル
-  document.getElementById("openNoticeBtn").addEventListener("click", openNoticeModal);
-
-  // 言語表示トグル（JP / EN）
-  function toggleLanguage() {
+  // 言語表示トグル（フッター）
+  document.getElementById("langToggleFooter").addEventListener("click", () => {
     state.lang = state.lang === "JP" ? "EN" : "JP";
     document.querySelectorAll(".lang-label").forEach((el) => {
       el.textContent = state.lang;
     });
-  }
+  });
 
-  document.getElementById("langToggleDesktop").addEventListener("click", toggleLanguage);
-  document.getElementById("langToggleMobile").addEventListener("click", toggleLanguage);
-  document.getElementById("langToggleFooter").addEventListener("click", toggleLanguage);
-
-  // キーボード操作（Escでモーダル閉じる・矢印でスライド切替）
+  // キーボード操作
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeModal();
@@ -527,6 +493,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 初期化
   initSlider();
 });
