@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     slideTimer: null
   };
 
-  // 全13名のフラットリスト（トップの1/13スライダー用）
+  // 全13名のフラットリストを作成（トップの1/13スライダー用）
   const allArtists = Object.values(SITE_DATA.groups).flatMap((group) =>
     group.members.map((member) => ({
       ...member,
@@ -288,46 +288,50 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevMember = group.members[(idx - 1 + group.members.length) % group.members.length];
     const nextMember = group.members[(idx + 1) % group.members.length];
 
-    const labelName = state.lang === "EN" ? "NAME" : "名前";
-    const labelPos = state.lang === "EN" ? "POSITION" : "ポジション";
-    const labelHeight = state.lang === "EN" ? "HEIGHT" : "身長";
-    const labelColor = state.lang === "EN" ? "COLOR" : "カラー";
+    const roleBadge = m.role
+      ? `<span class="member-role-pill">${m.role}</span>`
+      : "";
 
     modalContent.innerHTML = `
       <div class="modal-member">
         <div class="modal-member-img" style="--gem-color: ${m.colorHex};">
           <img src="${m.image}" alt="${m.stageName}" />
+          ${roleBadge}
         </div>
-        <div>
+        <div class="modal-member-body">
           <div class="modal-member-group">${group.name}</div>
           <h2 class="modal-member-name">${m.stageName}</h2>
-          <div class="modal-member-eng">${m.engName}</div>
           <div class="modal-spec-list">
             <div class="modal-spec-row">
-              <span class="modal-spec-label">${labelName}</span>
-              <span class="modal-spec-val">${m.name}</span>
+              <span class="modal-spec-label">NAME</span>
+              <span class="modal-spec-val">
+                <span class="modal-spec-name-stack">
+                  <span>${m.name}</span>
+                  <span class="modal-spec-eng-sub">${m.engName}</span>
+                </span>
+              </span>
             </div>
             <div class="modal-spec-row">
-              <span class="modal-spec-label">${labelPos}</span>
+              <span class="modal-spec-label">POSITION</span>
               <span class="modal-spec-val">${m.position}</span>
             </div>
             <div class="modal-spec-row">
-              <span class="modal-spec-label">${labelHeight}</span>
+              <span class="modal-spec-label">HEIGHT</span>
               <span class="modal-spec-val">${m.height}</span>
             </div>
             <div class="modal-spec-row">
-              <span class="modal-spec-label">${labelColor}</span>
+              <span class="modal-spec-label">GEM</span>
               <span class="modal-spec-val">
                 <span class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 10px ${m.colorHex};"></span>
                 <span>${m.colorName}</span>
               </span>
             </div>
           </div>
-          <div class="modal-nav-row">
-            <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.stageName}</button>
-            <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.stageName} &gt;</button>
-          </div>
         </div>
+      </div>
+      <div class="modal-nav-row">
+        <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.stageName}</button>
+        <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.stageName} &gt;</button>
       </div>
     `;
 

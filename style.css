@@ -10,7 +10,7 @@
   --text-zinc-400: #a1a1aa;
   --border-subtle: rgba(255, 255, 255, 0.22);
   --border-mid: rgba(255, 255, 255, 0.5);
-  --font-main: "Roboto", sans-serif;
+  --font-main: "Roboto Condensed", sans-serif;
   --header-h: 72px;
 }
 
@@ -92,9 +92,9 @@ img {
 }
 
 .brand-main {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: #ffffff;
   white-space: nowrap;
 }
@@ -122,7 +122,7 @@ img {
   gap: 5px;
   height: 38px;
   padding: 0 4px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.06em;
   color: #e4e4e7;
@@ -185,7 +185,7 @@ img {
   position: relative;
   text-align: left;
   padding-left: 18px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.8);
@@ -246,7 +246,7 @@ img {
 }
 
 .brand-logo--mobile .brand-main {
-  font-size: clamp(14px, 4vw, 18px);
+  font-size: clamp(15px, 4.3vw, 19px);
   letter-spacing: 0.06em;
 }
 
@@ -299,7 +299,7 @@ img {
 }
 
 .mobile-drawer-head .brand-main {
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.06em;
 }
 
@@ -319,7 +319,7 @@ img {
 .mobile-nav-link,
 .mobile-nav-single {
   text-align: left;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
   padding: 4px 0;
   color: #e4e4e7;
@@ -443,7 +443,7 @@ img {
   pointer-events: none;
 }
 
-/* 画像内・左寄せのグループ名＆活動名（カラー無し） */
+/* 画像内・左寄せのグループ名＆活動名 */
 .slide-caption-inside {
   position: absolute;
   left: 24px;
@@ -458,18 +458,18 @@ img {
 }
 
 .slide-group-tag {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .slide-name {
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #ffffff;
-  line-height: 1.1;
+  line-height: 1.05;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75);
 }
 
@@ -482,7 +482,7 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.65);
@@ -540,7 +540,7 @@ img {
 }
 
 .slider-counter {
-  font-size: 14px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   margin-left: 4px;
@@ -577,8 +577,8 @@ img {
 }
 
 .company-logo-hero .brand-main {
-  font-size: clamp(24px, 5vw, 38px);
-  letter-spacing: 0.1em;
+  font-size: clamp(26px, 5vw, 40px);
+  letter-spacing: 0.09em;
 }
 
 .company-section-title {
@@ -587,7 +587,7 @@ img {
   border-bottom: 1px solid #ffffff;
   margin: 40px auto 28px;
   padding: 9px 0;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -652,7 +652,7 @@ img {
   position: relative;
   border-bottom: 1px solid #ffffff;
   padding: 8px 0;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -699,7 +699,7 @@ img {
 }
 
 .group-tab {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.45);
   padding: 4px 8px;
@@ -729,7 +729,7 @@ img {
 }
 
 .group-title {
-  font-size: clamp(34px, 5vw, 54px);
+  font-size: clamp(36px, 5vw, 56px);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.1;
@@ -821,12 +821,13 @@ img {
   background: rgba(0, 0, 0, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.55);
   color: #ffffff;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 2px 8px;
+  letter-spacing: 0.08em;
+  padding: 2px 9px;
   border-radius: 999px;
   backdrop-filter: blur(4px);
+  z-index: 2;
 }
 
 .member-gem-bar {
@@ -850,11 +851,11 @@ img {
 }
 
 .member-stage-name {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #ffffff;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .member-real-name {
@@ -902,12 +903,12 @@ img {
 }
 
 .news-date {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-zinc-400);
 }
 
 .news-cat {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -924,7 +925,7 @@ img {
 }
 
 .news-arrow {
-  font-size: 13px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -988,6 +989,7 @@ img {
 
 .modal-member-img {
   --gem-color: #ffffff;
+  position: relative;
   aspect-ratio: 1 / 1;
   background: radial-gradient(
     circle at 50% 48%,
@@ -1007,23 +1009,16 @@ img {
 }
 
 .modal-member-group {
-  font-size: 13px;
-  letter-spacing: 0.16em;
+  font-size: 14px;
+  letter-spacing: 0.14em;
   color: var(--text-zinc-400);
 }
 
 .modal-member-name {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  margin: 4px 0 2px;
-}
-
-.modal-member-eng {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  color: var(--text-zinc-400);
-  margin-bottom: 18px;
+  letter-spacing: 0.06em;
+  margin: 4px 0 18px;
 }
 
 .modal-spec-list {
@@ -1032,16 +1027,19 @@ img {
 
 .modal-spec-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 105px 1fr;
+  align-items: start;
   padding: 12px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 14px;
 }
 
 .modal-spec-label {
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--text-zinc-400);
+  padding-top: 1px;
 }
 
 .modal-spec-val {
@@ -1049,6 +1047,18 @@ img {
   align-items: center;
   gap: 8px;
   color: #ffffff;
+}
+
+.modal-spec-name-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-spec-eng-sub {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-zinc-400);
 }
 
 .gem-dot {
@@ -1059,19 +1069,24 @@ img {
   flex-shrink: 0;
 }
 
+/* モーダル最下段全幅（PC/スマホ共通） */
 .modal-nav-row {
   display: flex;
   justify-content: space-between;
-  margin-top: 22px;
-  gap: 10px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 12px;
 }
 
 .modal-nav-btn {
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: 0.06em;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #e4e4e7;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .modal-nav-btn:hover {
@@ -1128,7 +1143,8 @@ img {
   transform: translateX(-50%);
   display: flex;
   gap: 12px;
-  font-size: 11px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   color: #a1a1aa;
   white-space: nowrap;
 }
@@ -1159,7 +1175,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 13px;
+  font-size: 14px;
   color: #f4f4f5;
   padding: 4px 6px;
 }
@@ -1207,7 +1223,7 @@ img {
   }
 
   .slide-name {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .slider-prev {
@@ -1249,7 +1265,7 @@ img {
   }
 
   .member-stage-name {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .news-item {
@@ -1275,6 +1291,7 @@ img {
 
   .modal-member-img {
     max-width: 240px;
+    width: 100%;
     margin: 0 auto;
   }
 
@@ -1294,7 +1311,7 @@ img {
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .footer-right {
