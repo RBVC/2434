@@ -80,7 +80,7 @@ const SITE_DATA = {
           height: "175cm",
           position: "ボーカル・ラップ",
           colorName: "ルビー",
-          colorHex: "#E0115F",
+          colorHex: "#9E142B",
           image: "images/IMG_0326.png"
         },
         {
@@ -206,7 +206,7 @@ const SITE_DATA = {
           height: "176cm",
           position: "メインボーカル",
           colorName: "ガーネット",
-          colorHex: "#C02942",
+          colorHex: "#FF0A24",
           image: "images/32223_0HK9IcuK.png"
         }
       ]
@@ -216,7 +216,7 @@ const SITE_DATA = {
   news: [
     {
       id: "news-01",
-      date: "2026.12.26",
+      date: "2026.12.27",
       category: "NOTICE",
       title: "MUJIGAE ENTERTAINMENT 公式サイトグランドオープンのお知らせ",
       body: "いつもMUJIGAE ENTERTAINMENT所属アーティストへ温かいご声援をいただき、誠にありがとうございます。\n\n本日、STΛRGΛZER・aиklet・SPREΞの最新情報をお届けするMUJIGAE ENTERTAINMENT公式サイトを公開いたしました。\n今後のリリース情報や公演スケジュールはNEWSROOMにて随時ご案内いたします。"
