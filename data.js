@@ -33,7 +33,7 @@ const SITE_DATA = {
       id: "stargazer",
       name: "STΛRGΛZER",
       kana: "スターゲイザー",
-      concept: "星々を見上げる視線の先で、確かな実力と華やかなカリスマ性を放つ5人組フラッグシップ・ボーイズグループ。重厚なラップと伸びやかなボーカルが織りなす王道かつ洗練されたステージを展開する。",
+      concept: "ロックサウンドとアグレッシブなダンスポップを融合させた、5人組フラッグシップ・ボーイズグループ。重厚なボーカルの厚みと鋭いラップ、そして疾走感あふれるステージングで王者の輝きを放つ。",
       members: [
         {
           id: "kagami",
@@ -42,7 +42,7 @@ const SITE_DATA = {
           engName: "Kagami Hayato",
           role: "CENTER",
           height: "182cm",
-          position: "ボーカル・ラップ",
+          position: "リードボーカル・リードラッパー",
           colorName: "ヘリオドール",
           colorHex: "#F5D033",
           image: "images/IMG_0327.png"
@@ -66,7 +66,7 @@ const SITE_DATA = {
           engName: "Nagisa Trout",
           role: "",
           height: "181cm",
-          position: "ラップ・ボーカル",
+          position: "メインラッパー・サブボーカル",
           colorName: "アクアマリン",
           colorHex: "#64D2FF",
           image: "images/IMG_0325.png"
@@ -78,7 +78,7 @@ const SITE_DATA = {
           engName: "Yumeoi Kakeru",
           role: "LEADER",
           height: "175cm",
-          position: "ボーカル・ラップ",
+          position: "メインボーカル・サブラッパー",
           colorName: "ルビー",
           colorHex: "#9E142B",
           image: "images/IMG_0326.png"
@@ -90,7 +90,7 @@ const SITE_DATA = {
           engName: "Watarai Hibari",
           role: "",
           height: "183cm",
-          position: "ボーカル・ダンス",
+          position: "メインダンサー・リードボーカル",
           colorName: "ルベライト",
           colorHex: "#B83280",
           image: "images/32223_Src2b8oD.png"
@@ -102,7 +102,7 @@ const SITE_DATA = {
       id: "anklet",
       name: "aиklet",
       kana: "アンクレット",
-      concept: "繊細な美意識と一糸乱れぬパフォーマンスで観客の心を繋ぎ留める5人組グループ。ミステリアスな色気と緻密なダンスフォーメーションを武器に、アート性の高い世界観を体現する。",
+      concept: "洗練されたR&Bとオルタナティブ・ダンスを軸に、繊細な美意識で観客の心を繋ぎ留める5人組グループ。ミステリアスな色気と緻密なダンスフォーメーションを武器に、アート性の高い世界観を体現する。",
       members: [
         {
           id: "uki",
@@ -123,7 +123,7 @@ const SITE_DATA = {
           engName: "Kaisei",
           role: "",
           height: "180cm",
-          position: "ラップ・ボーカル",
+          position: "リードラッパー・サブボーカル",
           colorName: "エメラルド",
           colorHex: "#2ECC71",
           image: "images/IMG_0322.png"
@@ -135,7 +135,7 @@ const SITE_DATA = {
           engName: "Genzuki Tojiro",
           role: "LEADER",
           height: "176cm",
-          position: "ラップ・ボーカル",
+          position: "メインラッパー・サブボーカル",
           colorName: "パール",
           colorHex: "#F0EEE9",
           image: "images/32223_v39GQSpd.png"
@@ -147,7 +147,7 @@ const SITE_DATA = {
           engName: "Seraph Dazzlegarden",
           role: "",
           height: "186cm",
-          position: "メインダンサー",
+          position: "メインダンサー・サブボーカル",
           colorName: "クンツァイト",
           colorHex: "#F48FB1",
           image: "images/IMG_0323.png"
@@ -159,7 +159,7 @@ const SITE_DATA = {
           engName: "Nagao Kei",
           role: "",
           height: "175cm",
-          position: "ボーカル・ダンス",
+          position: "リードボーカル・リードダンサー",
           colorName: "タンザナイト",
           colorHex: "#5B6EE1",
           image: "images/32223_7qso2Bna.png"
@@ -171,7 +171,7 @@ const SITE_DATA = {
       id: "spree",
       name: "SPREΞ",
       kana: "スプリー",
-      concept: "強烈なエッジと圧倒的なエネルギーでステージを支配する3人組ユニット。メインダンサー・メインラッパー・メインボーカルの3極がぶつかり合い、予測不能な熱狂を生み出す。",
+      concept: "重低音のHIPHOPビートにハンドマイク1本で挑み、強烈なエッジと熱量でステージを支配する3人組ラップユニット。研ぎ澄まされたフロウ、艶のあるボーカル、そしてセンターの圧倒的なダンスが予測不能な熱狂を生み出す。",
       members: [
         {
           id: "koyanagi",
@@ -180,7 +180,7 @@ const SITE_DATA = {
           engName: "Koyanagi Rou",
           role: "CENTER",
           height: "173cm",
-          position: "メインダンサー",
+          position: "メインダンサー・リードラッパー",
           colorName: "サファイア",
           colorHex: "#0F52BA",
           image: "images/32223_vsoPgoIV.png"
@@ -192,7 +192,7 @@ const SITE_DATA = {
           engName: "Kuzuha",
           role: "",
           height: "178cm",
-          position: "メインラッパー",
+          position: "メインラッパー・リードボーカル",
           colorName: "オニキス",
           colorHex: "#7A7E91",
           image: "images/32223_6Cog0lBW.png"
@@ -204,7 +204,7 @@ const SITE_DATA = {
           engName: "Lauren Iroas",
           role: "",
           height: "176cm",
-          position: "メインボーカル",
+          position: "メインボーカル・サブラッパー",
           colorName: "ガーネット",
           colorHex: "#FF0A24",
           image: "images/32223_0HK9IcuK.png"
